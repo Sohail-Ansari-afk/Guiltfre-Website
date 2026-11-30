@@ -1,0 +1,8 @@
+name = "guiltfreweb"
+compatibility_date = "2024-09-23"
+
+[pages]
+pages_build_output_dir = "dist"
+
+[build]
+command = "npm run build"
