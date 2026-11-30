@@ -1,0 +1,66 @@
+---
+---
+
+<div class="relative mx-auto w-full max-w-[340px] px-3 pt-3.5 pb-6 sm:max-w-[360px] sm:px-0" aria-hidden="true">
+  <!-- Floating category badges -->
+  <div
+    class="animate-bob-slow absolute top-0 left-1 z-10 grid h-12 w-12 place-items-center rounded-[14px] border-2 border-ink bg-paper text-[24px] shadow-[3px_3px_0_var(--color-ink)] sm:-left-2.5 sm:h-14 sm:w-14 sm:text-[28px]"
+    style="animation-delay: 0.3s;"
+  >
+    📖
+  </div>
+  <div
+    class="animate-bob-slow absolute top-[46%] right-0 z-10 grid h-12 w-12 place-items-center rounded-[14px] border-2 border-ink bg-paper text-[24px] shadow-[3px_3px_0_var(--color-ink)] sm:-right-2 sm:h-14 sm:w-14 sm:text-[28px]"
+    style="animation-delay: 0.9s;"
+  >
+    🖱️
+  </div>
+  <div
+    class="animate-bob-slow absolute bottom-0 left-2 z-10 grid h-12 w-12 place-items-center rounded-[14px] border-2 border-ink bg-paper text-[24px] shadow-[3px_3px_0_var(--color-ink)] sm:left-1.5 sm:h-14 sm:w-14 sm:text-[28px]"
+    style="animation-delay: 1.4s;"
+  >
+    🍟
+  </div>
+
+  <!-- Product Card -->
+  <div class="brutal-box animate-rise rotate-2 overflow-hidden">
+    <div class="grid h-[150px] place-items-center border-b-2 border-ink bg-sky text-[76px]">
+      <img
+        src="/images/sony-xm5.webp"
+        width="470"
+        height="560"
+        alt="Sony WH-1000XM5 headphones"
+        class="animate-bob h-[136px] w-auto max-w-[70%] object-contain drop-shadow-[5px_7px_0_rgba(18,48,59,0.22)]"
+      />
+    </div>
+    <div class="p-3.5">
+      <span class="inline-block rounded-[8px] border-2 border-ink bg-butter px-2 py-px text-[12px] font-extrabold">
+        ★ Best for less money
+      </span>
+      <h3 class="mt-2 mb-0.5 text-[16px] font-bold">Sony WH-1000XM5 Headphones</h3>
+      <div class="text-[28px] font-extrabold tracking-[-0.03em] sm:text-[30px]">
+        ₹26,990<s class="ml-1.5 text-[14px] font-medium opacity-55">₹34,990</s>
+      </div>
+      <div
+        class="relative mt-2.5 mb-1 h-3 rounded-[8px] border-2 border-ink"
+        style="background: linear-gradient(90deg, #7bd3a0, #f6c979 55%, #f4a58a);"
+      >
+        <u id="mk" class="meter-thumb"></u>
+      </div>
+      <div class="mb-2 flex justify-between text-[11px] opacity-70">
+        <span>Lowest ₹26,990</span>
+        <span>Highest ₹29,990</span>
+      </div>
+      <span class="inline-block rounded-[8px] border-2 border-ink bg-green px-2 py-px text-[12px] font-extrabold">
+        Great deal
+      </span>
+    </div>
+  </div>
+</div>
+
+<script>
+  setTimeout(() => {
+    const marker = document.getElementById('mk');
+    if (marker) marker.style.left = '6%';
+  }, 300);
+</script>

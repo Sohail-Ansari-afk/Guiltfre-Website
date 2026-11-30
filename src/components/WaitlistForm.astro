@@ -1,0 +1,114 @@
+---
+interface Props {
+  source: 'hero' | 'footer';
+  initialMessage?: string;
+  centered?: boolean;
+}
+
+const { source, initialMessage = '', centered = false } = Astro.props;
+---
+
+<form
+  class:list={['lf w-full max-w-[460px]', centered && 'mx-auto mt-[18px] text-left']}
+  action="https://api.web3forms.com/submit"
+  method="POST"
+  data-s={source}
+  novalidate
+>
+  <input type="hidden" name="access_key" value="994d80bb-dddd-4b1c-a209-bed3b0a2325f" />
+  <input type="hidden" name="subject" value="New guiltfre waitlist signup" />
+  <input type="hidden" name="from_name" value="guiltfre Waitlist" />
+  <div class="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
+    <input
+      class="brutal-box inp min-h-[48px] w-full flex-1 px-4 py-3.5 text-[16px] font-bold text-ink placeholder:text-ink/50 focus:outline-3 focus:outline-sky focus:outline-offset-2 sm:min-w-[220px]"
+      type="email"
+      name="email"
+      placeholder="you@email.com"
+      aria-label="Email address"
+      autocomplete="email"
+      required
+    />
+    <button
+      class="brutal-box go-btn go min-h-[48px] w-full cursor-pointer bg-teal px-[22px] py-3.5 text-[16px] font-extrabold text-white sm:w-auto"
+      type="submit"
+    >
+      Notify me
+    </button>
+  </div>
+  <input
+    class="pointer-events-none absolute -left-[9999px] h-px w-px opacity-0"
+    name="website"
+    tabindex="-1"
+    autocomplete="off"
+    aria-hidden="true"
+  />
+  <p class="msg mt-2 mx-0.5 min-h-[22px] text-[14px] text-ink/80" role="status">
+    {initialMessage}
+  </p>
+</form>
+
+<script>
+  const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+  const WEB3FORMS_ACCESS_KEY = '994d80bb-dddd-4b1c-a209-bed3b0a2325f';
+
+  document.querySelectorAll<HTMLFormElement>('.lf').forEach((form) => {
+    if (form.dataset.bound === 'true') return;
+    form.dataset.bound = 'true';
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const input = form.elements.namedItem('email') as HTMLInputElement | null;
+      const honeypot = form.elements.namedItem('website') as HTMLInputElement | null;
+      const msg = form.querySelector<HTMLElement>('.msg');
+      const btn = form.querySelector<HTMLButtonElement>('.go');
+
+      if (!input || !msg || !btn) return;
+      if (honeypot?.value) return;
+
+      const value = input.value.trim();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value)) {
+        msg.textContent = 'Please enter a valid email address.';
+        msg.className = 'msg mt-2 mx-0.5 min-h-[22px] text-[14px] font-bold text-[#a3321f]';
+        input.focus();
+        return;
+      }
+
+      btn.classList.add('busy');
+      btn.textContent = 'Saving';
+      msg.className = 'msg mt-2 mx-0.5 min-h-[22px] text-[14px] text-ink/80';
+      msg.textContent = '';
+
+      try {
+        const res = await fetch(WEB3FORMS_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_ACCESS_KEY,
+            subject: 'New guiltfre waitlist signup',
+            from_name: 'guiltfre Waitlist',
+            email: value,
+            source: form.dataset.s || 'website',
+          }),
+        });
+
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          throw new Error(data.message || 'Request failed');
+        }
+
+        const okBox = document.createElement('div');
+        okBox.className = 'brutal-box animate-pop bg-mint px-[18px] py-4 font-extrabold text-ink';
+        okBox.textContent = `🎉 You’re on the list! We’ll email ${value} when guiltfre launches.`;
+        form.replaceChildren(okBox);
+      } catch {
+        btn.classList.remove('busy');
+        btn.textContent = 'Notify me';
+        msg.textContent = 'Something went wrong. Please try again.';
+        msg.className = 'msg mt-2 mx-0.5 min-h-[22px] text-[14px] font-bold text-[#a3321f]';
+      }
+    });
+  });
+</script>
